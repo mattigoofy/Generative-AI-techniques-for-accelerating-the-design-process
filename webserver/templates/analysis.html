@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+        nav {
+            flex-shrink: 0;
+        }
+        .pipeline-overview-wrapper {
+            flex-shrink: 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+        .analysis-container {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            overflow: hidden;
+            padding: 1rem;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    {{nav}}
+    <div class="pipeline-overview-wrapper">
+        {{pipeline_overview}}
+    </div>
+
+    <div class="analysis-container">
+        <!-- Left Panel -->
+        <div class="analysis-panel">
+            <select id="left-select">
+                <option value="0">0. Input</option>
+                <option value="1">1. Requirements</option>
+                <option value="3">3. Geartrains</option>
+                <option value="4">4. Simulations</option>
+                <option value="5">5. Output</option>
+            </select>
+            <div class="analysis-content">{{LEFT_CONTENT}}</div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="analysis-panel">
+            <select id="right-select">
+                <option value="0">0. Input</option>
+                <option value="1">1. Requirements</option>
+                <option value="3">3. Geartrains</option>
+                <option value="4">4. Simulations</option>
+                <option value="5">5. Output</option>
+            </select>
+            <div class="analysis-content">{{RIGHT_CONTENT}}</div>
+        </div>
+    </div>
+
+    <script>
+        const leftSelect = document.getElementById('left-select');
+        const rightSelect = document.getElementById('right-select');
+
+        function updateComparison() {
+            const leftValue = leftSelect.value;
+            const rightValue = rightSelect.value;
+            window.location.href = `/analysis?compare=${leftValue}-${rightValue}`;
+        }
+
+        leftSelect.addEventListener('change', updateComparison);
+        rightSelect.addEventListener('change', updateComparison);
+
+        // Load initial values from URL
+        const params = new URLSearchParams(window.location.search);
+        const compareParam = params.get('compare');
+
+        if (compareParam) {
+            const [leftValue, rightValue] = compareParam.split('-');
+            if (leftValue) leftSelect.value = leftValue;
+            if (rightValue) rightSelect.value = rightValue;
+        }
+    </script>
+</body>
+</html>

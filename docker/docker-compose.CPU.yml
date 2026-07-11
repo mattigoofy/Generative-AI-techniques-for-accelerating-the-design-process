@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  gearbox-pipeline:
+    mac_address: "06:1d:7a:f5:5c:76"
+    build:
+      context: .
+      dockerfile: Dockerfile.CPU
+    container_name: gearbox-pipeline-CPU
+    ports:
+      - "8087:8087"
+    volumes:
+      - ./pipeline/trainings_data:/app/pipeline/trainings_data
+      - /home/matgo/.matlab:/opt/matlab/licenses
+    env_file:
+      - ./pipeline/.env
+    stdin_open: true
+    tty: true
+
+volumes:
+  matlab-license:
+  mathworks-host:
+

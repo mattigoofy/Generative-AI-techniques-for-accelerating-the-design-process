@@ -1,0 +1,35 @@
+[project]
+name = "Generative-pipeline"
+version = "1.0"
+description = ""
+authors = [{ name = "Mathias Goovaerts" }]
+requires-python = ">=3.9"
+
+dependencies = [
+    "numpy<2",
+    "pillow",
+    "openmdao",
+    "matplotlib",
+    "packaging",
+    "einops",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "x-transformers",
+    "tqdm",
+    "pydantic",
+    "h5py",
+    "pymoo",
+    "mistralai",
+    "plotly",
+    "dotenv",
+    "torch",
+    "torchvision",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+exclude = ["output*", "checkpoints*"]

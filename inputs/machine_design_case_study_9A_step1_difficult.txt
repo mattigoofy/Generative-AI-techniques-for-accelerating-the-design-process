@@ -1,0 +1,52 @@
+# Machine Design Case Study 9A
+
+## Given
+
+A hay bale’s weight varies depending on its moisture content but can be assumed to average about 60 lb. The hay truck holds 100 bales and the farmer would like to unload it in 30 min. The lift height is 24 ft.
+
+## Assumptions
+
+Nylon rope of 3/4 in dia has a minimum break strength of about 8 000 lb and a spring constant of about 50 000 lb/in per ft of length in axial tension.
+
+## Solution
+
+1.  The nominal load depends on the number of bales to be lifted at one time and the weight of any structure used to support the bales. To unload 100 bales from the truck, one at a time in 30 min, requires that the average bale rate be 100 / 30 = 3.3 bales/min, or an 18-sec average period per bale. Since some of this time must be used to return the empty lift to the ground, we cannot use the entire 18 sec to lift the load. We must also allow some time for manual loading and unloading of the bales at top and bottom. The portion of the total period during which the mechanism is working is called its duty cycle. Let’s assume that 1/3 of the period is used to load/unload, 1/3 to lift, and 1/3 to lower. This allows 6 sec per bale if we lift only one bale at a time. The average velocity of the lift would then have to be 24 ft / 6 sec = 4 ft/sec. A better arrangement would seem to be to load two bales at a time on the lift. This doubles the period to 36 sec, doubles the time available for lifting to 12 sec, and halves the average velocity to 2 ft/sec, still keeping the same duty cycle.
+
+2.  The payload with two bales on the lift is 120 lb. The dead load will be the weight of the rope, hook, and any platform or structure used to support the bales. Since this structure has yet to be designed, its weight is unknown. We will assume that we can keep this dead weight under 50 lb. The total nominal load will then be 170 lb for the lift phase, and 50 lb for the lowering phase.
+
+3.  At steady state, the load on the rope should be the above number. However, at startup, the load can be significantly higher due to the need to accelerate the load to its steady-state velocity and due also to the fact that there are both spring and mass in the system. A combination of spring and mass in a dynamic system allows oscillations to occur as the kinetic energy of the moving mass is transferred to potential energy in the elastic spring and vice versa. The rope is a spring. When the slack in the rope is suddenly taken up against the mass of the load, the rope will stretch, storing potential energy. When the force in the stretched rope becomes sufficient to move the load, it will accelerate the mass upward, increasing its velocity and transferring the spring’s potential energy to kinetic energy in the mass. If the mass accelerates sufficiently, it will take the rope slack again. When the mass falls to take up the slack, the cycle repeats. Thus, as it starts up, the force in the rope can oscillate from zero to some value significantly greater than the steady-state nominal load. To calculate the dynamic loading requires writing and solving the differential equations of motion for the system.
+
+4.  Figure 9-5a shows a simplified schematic of the portion of the dynamic system containing the lift mass and the rope spring. Figure 9-5b shows the system modeled as a lumped mass supported by a spring and a damper. Figure 9-5c shows a free-body diagram (FBD) of the mass acted upon by its weight W, the spring force Fs, and the damper force Fd. Writing Newton’s second law for this FBD gives
+
+5.  The constants for this equation are defined as follows:
+    ```
+    v = 24 in/sec
+    W = 170 lb, m = W/g = 170/386 = 0.44 lb-sec^2/in
+    k = 50 000 lb/in / 24 ft = 2083 lb/in
+    ```
+    The critical damping cc is easily calculated from the known mass and spring-constant values. This system is only lightly damped by the rope’s internal friction. We will assume that its ratio of actual damping to critical damping, z, is about 10% (0.1) and use this to calculate a damping value for equation (e).
+    ```
+    cc = 2 * sqrt(m * k) = 2 * sqrt(0.44 * 2083) = 61 lb-sec/in
+    c = ζ * cc = 0.10 * 61 = 6.1 lb-sec/in
+    c/m = 6.1 / 0.44 = 14
+    ```
+
+6.  Equation (e) was solved with the ASDEQ* simulation package. The acceleration of the load over the first second of operation is shown in Figure 9-6a. Downward acceleration (gravity) is taken as negative. Note the periods of negative acceleration (at a limiting value of –g) during which the load is in free-fall and the rope is slack with no tension. The force in the rope over the first second of operation is shown in Figure 9-6b. Note that the tension force rises to over four times the nominal load on the first oscillation and then drops to zero as the rope goes slack, since it cannot support a compressive force. This pattern repeats for 3 cycles, at which point the damping has reduced the oscillations to the point that the rope is always in tension. After about 10 cycles, it has settled down to the value of the nominal load.
+
+7.  The torque required to drive the drum shaft will depend on the dynamic loads just calculated and on the diameter of drum selected. Too small a diameter will cause high stresses and wear on the rope. A large drum diameter will increase the required torque and increase the package size. A 3/4-in-dia rope can wrap around a 20-in-dia sheave. Since T = Fr, the torque required on the shaft will then be 10 times the tension in the rope (using in-lb) and will have the same time variations as shown in Figure 9-6b.
+
+8.  The average power required can be easily found from the change in potential energy over the time desired. To raise a 170-lb load 24 ft in 12 sec requires:
+    ```
+    P = (170 lb * 24 ft) / 12 sec = 340 ft-lb/sec = 0.62 hp
+    ```
+    Since there will be losses in the gear train and winch, we will need an input power larger than this, say 1 hp for a first trial. It is desirable to keep it at or below this level since larger horsepower motors will require higher voltage than 110 V. This average power is based on the nominal load. The peak load at start-up requires more power. Rather than size the motor to accommodate the transient start-up load, another approach is to provide sufficient flywheel effect in the system to supply the transient pulse of energy to get it past the start-up phase. It is possible that the rotational inertia of the drum and worm gear will supply enough flywheel effect, assuming that the winch is up to speed before the slack is first taken out of the rope.
+
+9.  The average drum angular velocity is determined from the required average linear velocity of the rope, which is 2 ft/sec. At a 10-in drum radius this gives:
+    ```
+    ω = v/r = (24 in/sec) / 10 in = 2.4 rad/sec = 23 rpm
+    ```
+
+10. Electric motors for 60-Hz AC operation are made in only a few standard rotational speeds, the most common of which are 1 725 rpm and 3 450 rpm. These speeds come about from the line-frequency-synchronous speeds of 1 800 rpm and 3 600 rpm minus some slippage in these nonsynchronous motors. To minimize the gear ratio in the wormset, we should choose the slower of the two standard speeds, or 1 725 rpm. This gives a desired gear ratio of 23:1 725 or 1:75. This ratio is obtainable in one stage of a worm-wheel combination, and so is feasible.
+
+11. To summarize the parameters determined from this preliminary design study, we are looking to design a system that has a 1-hp, 1 725 rpm, 110-V AC electric motor, driving a 1:75 reduction worm-wheel set that, in turn, drives a 20-in-dia winch drum at 23 rpm. A 3/4-in rope is capstan-wound around the drum and its forged hook attached to a platform that weighs no more than 50 lb and stably supports two hay bales of up to 60 lb each. These constitute a set of task specifications for our design.
+

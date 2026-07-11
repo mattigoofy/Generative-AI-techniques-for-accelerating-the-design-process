@@ -1,0 +1,77 @@
+<style>
+  a[role="button"].outline:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s ease;
+  }
+</style>
+
+<div style="display:flex;align-items:center;overflow-x:auto;padding:1rem;gap:0;font-family:sans-serif;">
+
+  <!-- 1. Input artifact -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:70px;flex-shrink:0;">
+    <img src="info/info-images/input.png" alt="Input" width="48" height="48"/>
+    <span style="font-size:11px;color:#888;">Input</span>
+  </div>
+
+  <span style="color:#aaa;font-size:28px;margin:0 8px;">→</span>
+
+  <!-- 2. Step 1 -->
+  <a {{LINK_STEP_1}} role="button" class="outline" style="margin:0;min-width:110px;max-width:160px;text-align:center;flex-shrink:0;font-size:12px;font-weight:500;line-height:1.4;">
+    1. Problemdefinition
+  </a>
+
+  <span style="color:#aaa;font-size:28px;margin:0 8px;">→</span>
+
+  <!-- 3. JSON artifact -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:70px;flex-shrink:0;">
+    <img src="info/info-images/json.png" alt="JSON schema" width="48" height="48"/>
+    <span style="font-size:11px;color:#888;">Requirements</span>
+  </div>
+
+  <span style="color:#aaa;font-size:28px;margin:0 8px;">→</span>
+
+  <!-- 4. Step 3 -->
+  <a {{LINK_STEP_3}} role="button" class="outline" style="margin:0;min-width:110px;max-width:150px;text-align:center;flex-shrink:0;font-size:12px;font-weight:500;line-height:1.4;">
+    3. Implementation
+  </a>
+
+  <span style="color:#aaa;font-size:28px;margin:0 8px;">→</span>
+
+  <!-- 5. Gears artifact -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:70px;flex-shrink:0;">
+    <img src="info/info-images/gears.png" alt="Process" width="48" height="48"/>
+    <span style="font-size:11px;color:#888;">Geartrains</span>
+  </div>
+
+  <span style="color:#aaa;font-size:28px;margin:0 8px;">→</span>
+
+  <!-- 6. Step 4 -->
+  <a {{LINK_STEP_4}} role="button" class="outline" style="margin:0;min-width:110px;max-width:150px;text-align:center;flex-shrink:0;font-size:12px;font-weight:500;line-height:1.4;">
+    4. Evaluation and refinement
+  </a>
+
+  <span style="color:#aaa;font-size:28px;margin:0 8px;">→</span>
+
+  <!-- 7. Metrics artifact -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:70px;flex-shrink:0;">
+    <img src="info/info-images/simulation.png" alt="Metrics" width="48" height="48"/>
+    <span style="font-size:11px;color:#888;">Simulations</span>
+  </div>
+
+  <span style="color:#aaa;font-size:28px;margin:0 8px;">→</span>
+
+  <!-- 8. Step 5 -->
+  <a {{LINK_STEP_5}} role="button" class="outline" style="margin:0;min-width:110px;max-width:150px;text-align:center;flex-shrink:0;font-size:12px;font-weight:500;line-height:1.4;">
+    5. Documentation
+  </a>
+
+  <span style="color:#aaa;font-size:28px;margin:0 8px;">→</span>
+
+  <!-- 9. Output artifact -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:70px;flex-shrink:0;">
+    <img src="info/info-images/documentation.png" alt="Output" width="48" height="48"/>
+    <span style="font-size:11px;color:#888;">Output</span>
+  </div>
+
+</div>

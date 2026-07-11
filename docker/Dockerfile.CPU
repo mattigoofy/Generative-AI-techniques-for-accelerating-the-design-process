@@ -1,0 +1,51 @@
+FROM mathworks/matlab:r2023a
+
+USER root
+
+# Set working directory
+WORKDIR /app
+RUN chown matlab:matlab /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.12 python3.12-venv python3-pip \
+    build-essential \
+    git \
+    curl \
+    && rm -rf /var/lib/apt/lists/*  \
+    && ln -sf /usr/bin/python3.12 /usr/local/bin/python
+
+# Install Simulink + Driveline toolboxes
+RUN wget -q https://www.mathworks.com/mpm/glnxa64/mpm && \
+    chmod +x mpm && \
+    ./mpm install \
+    --release=R2023a \
+    --destination=/opt/matlab/R2023a \
+    --products Simulink Simscape Simscape_Driveline \
+    && rm mpm
+
+# Copy the project files
+USER matlab
+COPY --chown=matlab:matlab .. /app/
+
+# Install Python dependencies
+RUN python -m venv .venv
+RUN .venv/bin/pip install --upgrade pip setuptools wheel && \
+    .venv/bin/pip install -e .
+
+ENV PATH="/app/.venv/bin:$PATH" \
+    PYTHONPATH="/app"
+ENV MLM_LICENSE_FILE=/opt/matlab/licenses
+
+# Create necessary directories
+RUN mkdir -p /app/output /app/inputs /app/output/trainings_data/esimft_data /app/output/pipeline /app/output/tests
+
+# Expose the webserver port
+EXPOSE 8087
+
+# 1. Clear the default MATLAB entrypoint
+ENTRYPOINT []
+
+# Default command: start the webserver
+WORKDIR /app
+CMD ["/app/.venv/bin/python", "webserver/server.py"]

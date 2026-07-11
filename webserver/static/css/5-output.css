@@ -1,0 +1,123 @@
+:root {
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --accent: #0b63d1;
+  --muted: #5b6268;
+  --border: #e6e9ef;
+  --max-width: 1100px;
+}
+
+* { box-sizing: border-box; }
+/* html, body { height: 100%; } */
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg); 
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: block;
+  /* padding: 0 calc(100% - var(--max-width)/2) 0 calc(100% - var(--max-width)/2); */
+  padding-left:  calc((100% - var(--max-width)) / 2);
+  padding-right: calc((100% - var(--max-width)) / 2);
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+/* center page content and constrain width */
+body > * {
+  max-width: var(--max-width);
+  margin: 28px auto;
+  padding: 0 18px;
+}
+
+h1 {
+  margin: 8px 0 6px;
+  font-size: 1.9rem;
+  text-align: center;
+  letter-spacing: -0.2px;
+}
+
+h2 { margin: 6px 0 18px; font-size: 1.15rem; color: var(--muted); text-align: center; }
+
+/* details blocks look like cards */
+details {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.02);
+  margin: 12px 0;
+}
+
+summary { cursor: pointer; font-weight: 600; color: #0f172a; }
+summary h3 { display: inline-block; margin: 0; font-size: 1.02rem; }
+
+p { line-height: 1.5; color: #111827; margin: 8px 0; }
+
+/* responsive iframe */
+iframe { display: block; margin: 8px auto; border-radius: 6px; border: 0; }
+
+/* make the 2D plot images align nicely */
+details > div[style] { gap: 12px; justify-content: center; }
+
+img { border-radius: 6px; box-shadow: 0 1px 2px rgba(16,24,40,0.03); }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.98rem; }
+thead th { text-align: left; background: #f8fafc; color: #0f172a; padding: 10px; border-bottom: 1px solid var(--border); }
+tbody td { padding: 10px; border-top: 1px solid var(--border); vertical-align: middle; }
+tbody tr:nth-child(even) { background: #fcfdff; }
+tbody tr:hover { background: #fbfcfe; }
+
+/* fixed layout for first column (spec name) */
+table td:first-child { width: 28%; color: var(--muted); font-weight: 600; }
+table td:nth-child(2), table td:nth-child(3) { width: 28%; }
+table td:nth-child(4) { width: 16%; text-align: right; font-weight: 600; }
+
+.result-pass { color: #057a2e; }
+.result-fail { color: #b91c1c; }
+
+hr { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 22px 0; }
+
+.small { font-size: 0.95rem; color: var(--muted); }
+
+/* small screens */
+@media (max-width: 720px) {
+  body > * { padding: 0 12px; }
+  h1 { font-size: 1.5rem; }
+  table { font-size: 0.92rem; }
+  table td:first-child { display: table-cell; width: 38%; }
+}
+
+/* print-friendly adjustments */
+@media print {
+  body { background: #fff; }
+  details { box-shadow: none; border: 1px solid #ddd; }
+  iframe, img { page-break-inside: avoid; }
+}
+
+/* small accessibility tweak for keyboard focus */
+summary:focus { outline: 3px solid rgba(11,99,209,0.12); outline-offset: 3px; }
+
+/* matlab sim table */
+.matlab_sim th:first-child, .matlab_sim td:first-child { width: 8%; }
+.matlab_sim th:nth-child(2), .matlab_sim td:nth-child(2) { width: 30%; } /* Name column */
+.matlab_sim th:nth-child(n+3), .matlab_sim td:nth-child(n+3) { text-align: left; font-weight: normal; width: 20%;} /* Evenly spread last 3 columns and align left */
+
+.matlab_sim .efficiency td {
+  /* text-align: center; */
+  padding-left: 10%;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg);
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+}
+.matlab_sim td:nth-child(4) {font-weight: normal;}
+.matlab_sim + h4 {
+  /* text-align: center; */
+  padding-left: 10%;
+  margin-top: 8px;
+  font-size: 1.05rem;
+}

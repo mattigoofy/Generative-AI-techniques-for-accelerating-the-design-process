@@ -1,0 +1,43 @@
+<nav>
+  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; flex: 1;">
+    <a id="nav-input" href="/input" role="button">Submit input</a>
+    <a id="nav-documentation" href="/documentation" role="button">Documentation</a>
+    <a id="nav-analysis" href="/analysis?compare=0-5" role="button">Analysis</a>
+    <a id="nav-info" href="/info" role="button">Information</a>
+  </div>
+  <div style="display: flex; gap: 0.5rem; align-items: center;">
+    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">🌙</button>
+    <a id="nav-logout" href="/logout" role="button">Logout</a>
+  </div>
+</nav>
+
+<script>
+  // Set active nav item
+  document.addEventListener('DOMContentLoaded', function() {
+    const path = window.location.pathname;
+    const navItems = document.querySelectorAll('nav a[role="button"]');
+    navItems.forEach(item => {
+      if (item.getAttribute('href') === path || item.getAttribute('href').startsWith(path + '?')) {
+        item.classList.add('active');
+      }
+    });
+  });
+
+  // Dark mode toggle
+  const themeToggle = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+  
+  // Load saved theme preference
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  html.setAttribute('data-theme', savedTheme);
+  themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+  // Toggle theme
+  themeToggle.addEventListener('click', function() {
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+  });
+</script>

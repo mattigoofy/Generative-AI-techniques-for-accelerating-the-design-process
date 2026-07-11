@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Information</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .pipeline-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+            padding: 0 1rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .pipeline-wrapper > div {
+            overflow-x: visible !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+    </style>
+</head>
+<body>
+    {{nav}}
+
+    <main>
+        <p>
+            This tool implements a complete pipeline for the automated design, evaluation, and selection of gear transmissions. 
+            The pipeline starts from a textual description of requirements and ends with a set of optimized designs presented through an interactive interface.
+        </p>
+
+        <p>
+            The process integrates multiple AI-based techniques, including requirement extraction, 
+            generative design, simulation, and multi-objective optimization using a Pareto front.
+        </p>
+
+        <div class="pipeline-wrapper">
+            {{pipeline_overview}}
+        </div>
+
+        <h3 id="problem-definition">1. Problem Definition</h3>
+        <p>
+            The pipeline begins with a descriptive input document that specifies the expected behavior 
+            and constraints of the gear transmission system.
+        </p>
+
+        <ul>
+            <li>Text is analyzed using structured functional representation of design</li>
+            <li>Both explicit and latent requirements are extracted</li>
+            <li>Latent needs are important for optimization objectives</li>
+            <li>All requirements are converted into a structured JSON format</li>
+        </ul>
+
+        <p>
+            This structured output ensures compatibility with downstream components of the pipeline.
+        </p>
+
+        <h3>2. Architecture</h3>
+
+        <p>
+            The architecture design phase is intentionally omitted.
+        </p>
+
+        <ul>
+            <li>Traditional architecture design is mainly useful for human designers</li>
+            <li>AI systems can directly generate multiple design variants</li>
+            <li>No standardized representation exists for AI-to-AI architectural handoff</li>
+        </ul>
+
+        <p>
+            Therefore, the pipeline directly proceeds to implementation.
+        </p>
+    
+        <h3 id="implementation">3. Implementation</h3>
+        <p>
+            In this step, actual gear transmission designs are generated using a generative method 
+            based on e-SimFT.
+        </p>
+
+        <ul>
+            <li>Input: structured requirements from previous step</li>
+            <li>Output: multiple geartrain designs (stored in JSON format)</li>
+            <li>Each design consists of a list of components and parameters</li>
+        </ul>
+
+        <h3 id="evaluation">4. Evaluation</h3>
+        <p>
+            All generated designs are evaluated using a simulation environment based on GearFormer.
+        </p>
+
+        <ul>
+            <li>Each design is simulated to obtain performance metrics</li>
+            <li>Metrics correspond to optimization objectives (derived from latent needs)</li>
+            <li>Results are collected as multi-dimensional data points</li>
+        </ul>
+
+        <p><strong>Pareto Optimization:</strong></p>
+        <ul>
+            <li>All designs are compared based on multiple objectives</li>
+            <li>The Pareto front is computed from the full set of results</li>
+        </ul>
+    
+        <h3 id="documentation">5. Documentation</h3>
+        <p>
+            The final step presents results in an interactive HTML interface.
+        </p>
+
+        <ul>
+            <li>Pareto front is visualized (2D or 3D depending on objectives)</li>
+            <li>Interactive plots allow exploration of trade-offs</li>
+            <li>Each optimal design is presented in detail</li>
+        </ul>
+
+        <p><strong>Per design:</strong></p>
+        <ul>
+            <li>Simulation results vs expected performance</li>
+            <li>Identification of strengths and weaknesses</li>
+            <li>Visual representation of the geartrain</li>
+        </ul>
+
+        <p>
+            The visualization is approximate but provides an intuitive understanding of the design. 
+            For high-precision models, external tools or literature-based methods may be required.
+        </p>
+
+        <p><strong>Decision support:</strong></p>
+        <ul>
+            <li>An LLM generates a summary of all optimal designs</li>
+            <li>Helps the user select the most suitable solution</li>
+        </ul>
+    </main>
+</body>
+</html>

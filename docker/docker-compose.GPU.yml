@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  gearbox-pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile.GPU
+    container_name: gearbox-pipeline-GPU
+    ports:
+      - "8087:8087"
+    volumes:
+      - ./pipeline/trainings_data:/app/pipeline/trainings_data
+      - /home/matgo/.matlab:/opt/matlab/licenses
+    env_file:
+      - ./pipeline/.env
+    stdin_open: true
+    tty: true
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]

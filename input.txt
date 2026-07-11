@@ -1,0 +1,11 @@
+Type: single stage planetary gearset; so (rotary) input and output collinear.
+
+Target weight: <16kg (dry, single set)
+
+Max Output (wheel) speed: 2215rpm
+
+Max Input (motor) torque: 500Nm
+
+Target ratio: 7.0 
+
+Package: cylinder with diameter 251mm and axial length of 59mm 
